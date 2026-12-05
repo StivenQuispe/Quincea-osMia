@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Invitación Mis Quince Años — Mia Darley</title>
+    <meta
+      name="description"
+      content="Estás cordialmente invitado a celebrar los Quince Años de Mia Darley. Toca la tarjeta para abrir la invitación."
+    />
+
+    <!-- Vista previa elegante al compartir el enlace por WhatsApp / Redes -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Invitación a mis Quince Años — Mia Darley" />
+    <meta
+      property="og:description"
+      content="Toca para abrir tu invitación especial: cuenta regresiva, ubicación GPS, itinerario y confirmación de asistencia."
+    />
+    <meta property="og:image" content="imagenes/invitacion1.png" />
+
+    <!-- Tipografías Reales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/portada.css" />
+  </head>
+  <body class="pagina-portada">
+    <!-- Polvo de estrellas dorado y celeste -->
+    <canvas id="stardust-canvas" class="stardust-canvas" aria-hidden="true"></canvas>
+
+    <!-- Pantalla de transición mágica -->
+    <div id="transicion-magica" class="transicion-magica" aria-hidden="true"></div>
+
+    <main class="portada-contenedor">
+      <!-- Encabezado ornamental superior -->
+      <div class="portada-encabezado">
+        <span class="linea-oro linea-izq" aria-hidden="true"></span>
+        <span class="rombo-oro" aria-hidden="true"></span>
+        <p class="portada-eyebrow">Tienes una invitación especial</p>
+        <span class="rombo-oro" aria-hidden="true"></span>
+        <span class="linea-oro linea-der" aria-hidden="true"></span>
+      </div>
+
+      <!-- Tarjeta Interactiva Principal (invitacion1.png) -->
+      <a
+        href="invitacion.html?play=1"
+        id="tarjeta-invitacion"
+        class="tarjeta-escena"
+        aria-label="Abrir invitación de Quince Años de Mia Darley"
+      >
+        <div class="tarjeta-marco">
+          <!-- Gema zafiro superior en filigrana dorada -->
+          <span class="gema-corona-top" aria-hidden="true"></span>
+
+          <!-- Destellos dorados en las esquinas -->
+          <span class="destello-esquina destello-tl" aria-hidden="true">✦</span>
+          <span class="destello-esquina destello-tr" aria-hidden="true">✦</span>
+          <span class="destello-esquina destello-bl" aria-hidden="true">✦</span>
+          <span class="destello-esquina destello-br" aria-hidden="true">✦</span>
+
+          <!-- Esquinas ornamentales doradas -->
+          <span class="esquina esquina-tl" aria-hidden="true"></span>
+          <span class="esquina esquina-tr" aria-hidden="true"></span>
+          <span class="esquina esquina-bl" aria-hidden="true"></span>
+          <span class="esquina esquina-br" aria-hidden="true"></span>
+
+          <div class="tarjeta-imagen-wrap">
+            <img
+              src="imagenes/invitacion1.png"
+              alt="Invitación a los Quince Años de Mia Darley estilo Cenicienta"
+              class="tarjeta-imagen"
+            />
+            <span class="tarjeta-brillo" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Botón real azul noche con doble borde dorado -->
+        <span class="boton-abrir">
+          <span class="boton-joya boton-joya-izq" aria-hidden="true"></span>
+          <svg
+            class="icono-corona"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M3 18h18v2H3v-2zm1-3L2 7l5.5 4L12 4l4.5 7L22 7l-2 8H4z" />
+          </svg>
+          <span class="boton-texto">Toca para abrir la invitación</span>
+          <span class="boton-joya boton-joya-der" aria-hidden="true"></span>
+        </span>
+      </a>
+
+      <!-- Pie ornamental con indicador de música -->
+      <div class="portada-pie">
+        <span class="linea-oro linea-corta linea-izq" aria-hidden="true"></span>
+        <p class="portada-nota">
+          <svg
+            class="icono-nota"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" fill="currentColor" />
+            <circle cx="18" cy="16" r="3" fill="currentColor" />
+          </svg>
+          <span>Incluye música de entrada</span>
+        </p>
+        <span class="linea-oro linea-corta linea-der" aria-hidden="true"></span>
+      </div>
+    </main>
+
+    <script src="js/portada.js"></script>
+  </body>
+</html>

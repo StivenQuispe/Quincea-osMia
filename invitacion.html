@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Mis Quince Años — Mia Darley</title>
+    <meta
+      name="description"
+      content="Invitación oficial estilo Cenicienta a los Quince Años de Mia Darley. Cuenta regresiva, ubicación GPS, itinerario y confirmación de asistencia."
+    />
+
+    <!-- Vista previa elegante al compartir -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mis Quince Años — Mia Darley" />
+    <meta
+      property="og:description"
+      content="Con la bendición de Dios y el amor de mi familia, tengo el honor de invitarte a mis quince años."
+    />
+    <meta property="og:image" content="imagenes/invitacion1.png" />
+
+    <!-- Tipografías Reales de Cuento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/invitacion.css" />
+  </head>
+  <body class="pagina-invitacion">
+    <!-- Polvo de hadas / estrellas flotando -->
+    <canvas id="stardust-canvas" class="stardust-canvas" aria-hidden="true"></canvas>
+
+    <!-- Reproductor de música de entrada -->
+    <audio id="audio-fondo" loop preload="auto"></audio>
+
+    <!-- Aviso discreto si el celular requiere toque para activar audio -->
+    <button
+      id="banner-musica"
+      class="banner-musica oculto"
+      type="button"
+      aria-label="Activar música de entrada"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+      <span>Toca aquí para activar la música</span>
+    </button>
+
+    <!-- Botón flotante de música -->
+    <button
+      id="btn-musica"
+      class="btn-musica"
+      type="button"
+      aria-label="Reproducir o pausar música"
+      title="Música de entrada"
+    >
+      <span class="ondas-musica" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <svg class="icono-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v14l11-7-11-7z" />
+      </svg>
+    </button>
+
+    <!-- Barra superior sutil -->
+    <header class="barra-superior">
+      <div class="barra-interior">
+        <a href="index.html" class="enlace-volver" aria-label="Volver a la tarjeta de portada">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          <span>Tarjeta</span>
+        </a>
+        <nav class="nav-rapida" aria-label="Secciones de la invitación">
+          <a href="#cuenta-regresiva">Cuenta Regresiva</a>
+          <a href="#ubicacion">Ubicación</a>
+          <a href="#itinerario">Itinerario</a>
+          <a href="#confirmar">Confirmar</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==================================================================
+         LIENZO REAL TIPO PERGAMINO DE CUENTO CENICIENTA
+         ================================================================== -->
+    <main class="pergamino-cenicienta">
+      <!-- ==============================================================
+           ESCENA 1: PRINCESA, CASTILLO BAJO LA LUNA Y PORTADA PRINCIPAL
+           ============================================================== -->
+      <section class="escena escena-hero">
+        <div class="hero-contenido revelar">
+          <!-- Tiara Real de Cristal y Zafiro -->
+          <div class="tiara-real" aria-hidden="true">
+            <svg viewBox="0 0 180 74" fill="none">
+              <defs>
+                <linearGradient id="plataTiara" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="50%" stop-color="#bfe2ff" />
+                  <stop offset="100%" stop-color="#7ebcf7" />
+                </linearGradient>
+                <radialGradient id="gemaZafiro" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#e4f5ff" />
+                  <stop offset="50%" stop-color="#3c8bff" />
+                  <stop offset="100%" stop-color="#0a2875" />
+                </radialGradient>
+              </defs>
+              <path
+                d="M22 60 C46 46, 134 46, 158 60"
+                stroke="url(#plataTiara)"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M28 57 L20 34 L48 45 L68 22 L90 36 L112 22 L132 45 L160 34 L152 57"
+                stroke="url(#plataTiara)"
+                stroke-width="2.1"
+                stroke-linejoin="round"
+                fill="rgba(142, 204, 255, 0.14)"
+              />
+              <path
+                d="M52 51 Q72 28 90 12 Q108 28 128 51"
+                stroke="url(#plataTiara)"
+                stroke-width="1.8"
+                fill="none"
+              />
+              <path
+                d="M90 16 L98 29 L90 42 L82 29 Z"
+                fill="url(#gemaZafiro)"
+                stroke="#ffffff"
+                stroke-width="1.4"
+              />
+              <circle cx="90" cy="8" r="3" fill="#ffffff" />
+              <circle cx="68" cy="19" r="2.5" fill="#dff1ff" />
+              <circle cx="112" cy="19" r="2.5" fill="#dff1ff" />
+              <circle cx="48" cy="40" r="2.2" fill="#9cd0ff" />
+              <circle cx="132" cy="40" r="2.2" fill="#9cd0ff" />
+              <circle cx="64" cy="48" r="3" fill="url(#gemaZafiro)" stroke="#e6f4ff" stroke-width="1" />
+              <circle cx="116" cy="48" r="3" fill="url(#gemaZafiro)" stroke="#e6f4ff" stroke-width="1" />
+            </svg>
+          </div>
+
+          <p class="hero-subtitulo">
+            <span class="destello-estrella" aria-hidden="true">✦</span>
+            <span id="hero-titulo">Mis Quince Años</span>
+            <span class="destello-estrella" aria-hidden="true">✦</span>
+          </p>
+
+          <h1 id="hero-nombre" class="hero-nombre texto-cristal">Mia Darley</h1>
+
+          <!-- Divisor con corazón de zafiro -->
+          <div class="divisor-corazon" aria-hidden="true">
+            <span class="linea-filigrana"></span>
+            <svg class="corazon-zafiro" viewBox="0 0 24 24">
+              <defs>
+                <radialGradient id="corazonAzul" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#e8f7ff" />
+                  <stop offset="55%" stop-color="#4594ff" />
+                  <stop offset="100%" stop-color="#0d318a" />
+                </radialGradient>
+              </defs>
+              <path
+                d="M12 21s-7-4.5-9.2-8.4C1.2 9.6 2.8 5.5 6.5 5.1c2.1-.2 3.9.9 5.5 2.7 1.6-1.8 3.4-2.9 5.5-2.7 3.7.4 5.3 4.5 3.7 7.5C19 16.5 12 21 12 21z"
+                fill="url(#corazonAzul)"
+                stroke="#e8f6ff"
+                stroke-width="1.3"
+              />
+            </svg>
+            <span class="linea-filigrana"></span>
+          </div>
+
+          <p id="hero-frase" class="hero-frase"></p>
+
+          <p class="hero-fecha-linea">
+            <span id="hero-fecha"></span>
+            <span aria-hidden="true"> • </span>
+            <span id="hero-hora"></span>
+          </p>
+
+          <a href="#cuenta-regresiva" class="btn-cristal btn-hero">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 18h18v2H3v-2zm1-3L2 7l5.5 4L12 4l4.5 7L22 7l-2 8H4z" />
+            </svg>
+            <span>Ver Invitación</span>
+          </a>
+
+          <a href="#cuenta-regresiva" class="flecha-bajar" aria-label="Bajar a la cuenta regresiva">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SECCIÓN 2: CUENTA REGRESIVA EN MARCO BARROCO DE CRISTAL
+           ============================================================== -->
+      <section id="cuenta-regresiva" class="bloque-seccion seccion-contador revelar">
+        <div class="marco-barroco">
+          <!-- Joyas de cristal en los 4 puntos cardinales del marco -->
+          <span class="gema-marco gema-arriba" aria-hidden="true"></span>
+          <span class="gema-marco gema-abajo" aria-hidden="true"></span>
+          <span class="gema-marco gema-izq" aria-hidden="true"></span>
+          <span class="gema-marco gema-der" aria-hidden="true"></span>
+
+          <div class="titulo-encabezado">
+            <span class="linea-titulo" aria-hidden="true"></span>
+            <h2 class="titulo-cursivo">
+              <svg class="mini-corona" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 18h18v2H3v-2zm1-3L2 7l5.5 4L12 4l4.5 7L22 7l-2 8H4z" />
+              </svg>
+              <span>Cuenta Regresiva</span>
+            </h2>
+            <span class="linea-titulo" aria-hidden="true"></span>
+          </div>
+
+          <div id="contador-grid" class="contador-grid" aria-live="polite">
+            <div class="contador-caja">
+              <span id="cd-dias" class="contador-numero">00</span>
+              <span class="contador-etiqueta">Días</span>
+            </div>
+            <div class="contador-caja">
+              <span id="cd-horas" class="contador-numero">00</span>
+              <span class="contador-etiqueta">Horas</span>
+            </div>
+            <div class="contador-caja">
+              <span id="cd-minutos" class="contador-numero">00</span>
+              <span class="contador-etiqueta">Minutos</span>
+            </div>
+            <div class="contador-caja">
+              <span id="cd-segundos" class="contador-numero">00</span>
+              <span class="contador-etiqueta">Segundos</span>
+            </div>
+          </div>
+
+          <p id="contador-mensaje" class="contador-mensaje oculto">
+            ¡Llegó el gran día! Te esperamos para celebrar juntos los XV de Mia Darley.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           ESCENA 2: CARROZA DE CRISTAL, ZAPATILLA Y UBICACIÓN GPS
+           ============================================================== -->
+      <section id="ubicacion" class="escena escena-ubicacion">
+        <div class="bloque-seccion revelar">
+          <div class="marco-ubicacion">
+            <!-- Corona superior centrada sobre el borde -->
+            <span class="corona-borde" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 18h18v2H3v-2zm1-3L2 7l5.5 4L12 4l4.5 7L22 7l-2 8H4z" />
+              </svg>
+            </span>
+
+            <h2 class="titulo-cursivo titulo-centrado">
+              <svg class="mini-corona" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 18h18v2H3v-2zm1-3L2 7l5.5 4L12 4l4.5 7L22 7l-2 8H4z" />
+              </svg>
+              <span>Ubicación del Evento</span>
+            </h2>
+
+            <!-- Se llena automáticamente desde js/config.js -->
+            <div id="lista-ubicaciones" class="ubicaciones-lista"></div>
+
+            <!-- Código de vestimenta -->
+            <div id="bloque-vestimenta" class="vestimenta-caja">
+              <span class="vestimenta-etiqueta">Código de Vestimenta</span>
+              <p id="texto-vestimenta" class="vestimenta-valor"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           ESCENA 3: ESCALINATA DEL PALACIO, ROSAS AZULES, ITINERARIO Y RSVP
+           ============================================================== -->
+      <div class="escena escena-escalera">
+        <!-- ITINERARIO DETALLADO -->
+        <section id="itinerario" class="bloque-seccion revelar">
+          <div class="marco-barroco marco-itinerario">
+            <span class="gema-marco gema-arriba" aria-hidden="true"></span>
+            <span class="gema-marco gema-abajo" aria-hidden="true"></span>
+
+            <div class="titulo-encabezado">
+              <span class="linea-titulo" aria-hidden="true"></span>
+              <h2 class="titulo-cursivo">
+                <svg class="mini-corona" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 18h18v2H3v-2zm1-3L2 7l5.5 4L12 4l4.5 7L22 7l-2 8H4z" />
+                </svg>
+                <span>Itinerario del Evento</span>
+              </h2>
+              <span class="linea-titulo" aria-hidden="true"></span>
+            </div>
+
+            <!-- Se llena automáticamente desde js/config.js -->
+            <ol id="lista-itinerario" class="itinerario-lista"></ol>
+          </div>
+        </section>
+
+        <!-- CONFIRMAR ASISTENCIA (NOMBRE, APELLIDO, SOLO O ACOMPAÑADO) -->
+        <section id="confirmar" class="bloque-seccion seccion-rsvp revelar">
+          <div class="marco-barroco marco-rsvp">
+            <span class="corona-borde corona-grande" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 18h18v2H3v-2zm1-3L2 7l5.5 4L12 4l4.5 7L22 7l-2 8H4z" />
+              </svg>
+            </span>
+
+            <h2 class="titulo-cursivo titulo-centrado">Confirmar Asistencia</h2>
+            <p id="rsvp-limite" class="rsvp-subtitulo"></p>
+
+            <form id="form-rsvp" class="form-rsvp" novalidate>
+              <div class="campo-doble">
+                <div class="campo">
+                  <label for="rsvp-nombre">Nombre <span class="requerido">*</span></label>
+                  <input
+                    type="text"
+                    id="rsvp-nombre"
+                    name="nombre"
+                    placeholder="Tu nombre"
+                    autocomplete="given-name"
+                    required
+                  />
+                </div>
+                <div class="campo">
+                  <label for="rsvp-apellido">Apellido <span class="requerido">*</span></label>
+                  <input
+                    type="text"
+                    id="rsvp-apellido"
+                    name="apellido"
+                    placeholder="Tu apellido"
+                    autocomplete="family-name"
+                    required
+                  />
+                </div>
+              </div>
+
+              <fieldset class="campo-fieldset">
+                <legend>¿Cómo asistirás? <span class="requerido">*</span></legend>
+                <div class="opciones-asistencia">
+                  <label class="opcion-tarjeta">
+                    <input type="radio" name="modalidad" value="solo" checked />
+                    <span class="opcion-contenido">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M5 20a7 7 0 0 1 14 0" />
+                      </svg>
+                      <strong>Asistiré solo/a</strong>
+                      <small>1 pase personal</small>
+                    </span>
+                  </label>
+
+                  <label class="opcion-tarjeta">
+                    <input type="radio" name="modalidad" value="acompanado" />
+                    <span class="opcion-contenido">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="9" cy="8" r="3.5" />
+                        <path d="M3 20a6 6 0 0 1 12 0" />
+                        <circle cx="17" cy="9" r="2.8" />
+                        <path d="M16 14.5a5 5 0 0 1 5 5.5" />
+                      </svg>
+                      <strong>Vengo acompañado/a</strong>
+                      <small>Indicar acompañantes</small>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Bloque condicional: solo si elige "Vengo acompañado/a" -->
+              <div id="bloque-acompanantes" class="bloque-acompanantes oculto">
+                <div class="campo">
+                  <label for="rsvp-cantidad">¿Cuántos acompañantes vienen contigo?</label>
+                  <select id="rsvp-cantidad" name="cantidad"></select>
+                </div>
+                <div class="campo">
+                  <label for="rsvp-nombres-acompanantes">
+                    Nombre(s) de acompañante(s) <span class="opcional">(opcional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="rsvp-nombres-acompanantes"
+                    name="nombresAcompanantes"
+                    placeholder="Ej. Carlos Pérez, Sofía Gómez"
+                  />
+                </div>
+              </div>
+
+              <div class="campo">
+                <label for="rsvp-mensaje">
+                  Dedicatoria para Mia <span class="opcional">(opcional)</span>
+                </label>
+                <textarea
+                  id="rsvp-mensaje"
+                  name="mensaje"
+                  rows="2"
+                  placeholder="Escribe un mensaje bonito para la quinceañera..."
+                ></textarea>
+              </div>
+
+              <p id="rsvp-error" class="rsvp-error oculto" role="alert"></p>
+
+              <button type="submit" class="btn-cristal btn-confirmar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                <span>Confirmar por WhatsApp</span>
+              </button>
+
+              <div id="rsvp-exito" class="rsvp-exito oculto" role="status"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Firma real sobre las rosas azules inferiores -->
+        <footer class="pie-invitacion">
+          <p id="pie-firma" class="pie-firma texto-cristal">Mia Darley</p>
+          <p class="pie-subtitulo">Te espero para vivir una noche de cuento de hadas</p>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Scripts organizados -->
+    <script src="js/config.js"></script>
+    <script src="js/invitacion.js"></script>
+  </body>
+</html>
