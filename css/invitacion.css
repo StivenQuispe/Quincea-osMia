@@ -1,0 +1,1382 @@
+/* ==========================================================================
+   ESTILOS DE LA INVITACIÓN COMPLETA — CENICIENTA DE CUENTO (100% RESPONSIVE)
+   Adaptado con precisión a celulares (320px+), tablets, laptops y monitores
+   preservando intacto el estilo y todas las ilustraciones sin recortes.
+   ========================================================================== */
+
+.pagina-invitacion {
+  position: relative;
+  background-color: #030a1f;
+  background-image: none;
+}
+
+/* Fondo ilustrado fijo para los costados izquierdo y derecho (PC y Tablet) */
+.pagina-invitacion::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-color: #030a1f;
+  background-image:
+    radial-gradient(
+      ellipse 52% 100% at 50% 50%,
+      rgba(3, 10, 34, 0.45) 0%,
+      rgba(3, 10, 34, 0.1) 68%,
+      rgba(2, 7, 24, 0.18) 100%
+    ),
+    url('../imagenes/fondo-laterales.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR TRANSLÚCIDA
+   ========================================================================== */
+.barra-superior {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(4, 13, 40, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(162, 208, 255, 0.22);
+  padding-top: env(safe-area-inset-top);
+}
+
+.barra-interior {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.enlace-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 4px 2px;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(0.68rem, 2vw, 0.78rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--azul-hielo);
+  flex-shrink: 0;
+  transition: color var(--transicion), transform var(--transicion);
+}
+
+.enlace-volver:hover {
+  color: #ffffff;
+  transform: translateX(-2px);
+}
+
+.enlace-volver svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nav-rapida {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.5vw, 18px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-rapida::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-rapida a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: clamp(0.66rem, 1.9vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  white-space: nowrap;
+  transition: color var(--transicion), text-shadow var(--transicion);
+}
+
+.nav-rapida a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(140, 208, 255, 0.85);
+}
+
+/* ==========================================================================
+   LIENZO CENTRAL DE CUENTO (ADAPTABLE A MÓVIL, TABLET, LAPTOP Y MONITOR)
+   ========================================================================== */
+.pergamino-cenicienta {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: clamp(700px, 60vw, 840px);
+  margin: 0 auto;
+  background-color: var(--azul-noche);
+  border-left: 1.5px solid rgba(196, 232, 255, 0.44);
+  border-right: 1.5px solid rgba(196, 232, 255, 0.44);
+  box-shadow:
+    0 0 34px rgba(124, 198, 255, 0.34),
+    0 0 85px rgba(3, 10, 34, 0.88);
+  overflow: hidden;
+}
+
+.escena {
+  position: relative;
+  background-repeat: no-repeat;
+  background-color: var(--azul-noche);
+}
+
+.bloque-seccion {
+  position: relative;
+  z-index: 3;
+  padding: clamp(16px, 3vw, 24px) clamp(16px, 3.6vw, 28px);
+  scroll-margin-top: 66px;
+}
+
+/* Animación suave al hacer scroll */
+.revelar {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revelar.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   ESCENA 1: HERO (CENICIENTA + CASTILLO + LUNA LLENA — 100% VISIBLE SIEMPRE)
+   ========================================================================== */
+.escena-hero {
+  background-image: url('../imagenes/escena-hero.jpg');
+  background-size: 100% auto;
+  background-position: center top;
+  min-height: clamp(470px, 60vw, 570px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(34px, 5vw, 52px) clamp(16px, 4vw, 28px) clamp(54px, 8vw, 76px);
+}
+
+/* Halo suave al centro + fundido inferior limpio hacia #06163e */
+.escena-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 44% 58% at 50% 44%,
+      rgba(5, 19, 58, 0.72) 0%,
+      rgba(5, 19, 58, 0.32) 56%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 14, 42, 0.24) 0%,
+      transparent 16%,
+      transparent 70%,
+      #06163e 98%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-contenido {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: clamp(320px, 54%, 440px);
+  text-align: center;
+  margin: 0 auto;
+}
+
+.tiara-real {
+  width: clamp(98px, 18vw, 148px);
+  margin: 0 auto 2px;
+  filter: drop-shadow(0 0 18px rgba(136, 206, 255, 0.78));
+}
+
+.hero-subtitulo {
+  font-family: var(--fuente-elegante);
+  font-style: italic;
+  font-size: clamp(1.18rem, 3.6vw, 1.88rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #eef7ff;
+  text-shadow: 0 0 18px rgba(124, 196, 255, 0.7), 0 2px 10px rgba(2, 8, 28, 0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.destello-estrella {
+  font-style: normal;
+  font-size: 0.8em;
+  color: var(--azul-hielo);
+}
+
+.hero-nombre {
+  font-family: var(--fuente-caligrafia);
+  font-size: clamp(2.8rem, 9.8vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1.04;
+  margin-top: 2px;
+}
+
+.divisor-corazon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px auto 12px;
+  width: min(240px, 78%);
+}
+
+.linea-filigrana {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(214, 238, 255, 0.88),
+    transparent
+  );
+}
+
+.corazon-zafiro {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 0 10px rgba(90, 175, 255, 0.9));
+  flex-shrink: 0;
+}
+
+.hero-frase {
+  font-family: var(--fuente-elegante);
+  font-size: clamp(1rem, 2.8vw, 1.26rem);
+  font-weight: 500;
+  color: #edf6ff;
+  line-height: 1.5;
+  text-shadow: 0 2px 12px rgba(2, 8, 28, 0.95);
+  margin: 0 auto 12px;
+}
+
+.hero-fecha-linea {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 16px;
+  border-radius: var(--radio-pill);
+  background: rgba(7, 23, 66, 0.7);
+  border: 1px solid rgba(178, 220, 255, 0.44);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(0.68rem, 2.2vw, 0.8rem);
+  letter-spacing: 0.07em;
+  color: var(--azul-hielo);
+  margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   BOTÓN CRISTAL CENICIENTA
+   ========================================================================== */
+.btn-cristal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: calc(100% - 10px);
+  padding: clamp(10px, 2vw, 13px) clamp(18px, 4vw, 28px);
+  border-radius: var(--radio-pill);
+  border: 1.5px solid #e9f6ff;
+  background: var(--gradiente-cristal-boton);
+  color: var(--texto-boton-cristal);
+  font-family: var(--fuente-elegante);
+  font-size: clamp(1rem, 3vw, 1.16rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: var(--brillo-boton-cristal);
+  transition: transform var(--transicion), box-shadow var(--transicion),
+    background var(--transicion);
+}
+
+.btn-cristal::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: var(--radio-pill);
+  border: 1px solid rgba(190, 228, 255, 0.55);
+  pointer-events: none;
+}
+
+.btn-cristal:hover {
+  transform: translateY(-2px);
+  background: var(--gradiente-cristal-boton-hover);
+  box-shadow:
+    0 0 30px rgba(162, 220, 255, 0.85),
+    0 10px 26px rgba(4, 14, 42, 0.65),
+    inset 0 1px 1px #ffffff;
+}
+
+.btn-cristal:active {
+  transform: scale(0.98);
+}
+
+.btn-cristal svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn-cristal-secundario {
+  background: rgba(12, 37, 98, 0.76);
+  color: #eef7ff;
+  border-color: rgba(176, 220, 255, 0.72);
+  box-shadow: 0 0 18px rgba(102, 180, 255, 0.3);
+}
+
+.btn-cristal-secundario:hover {
+  background: rgba(24, 64, 152, 0.88);
+  color: #ffffff;
+}
+
+.flecha-bajar {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+  color: var(--azul-hielo);
+  opacity: 0.92;
+  animation: reboteSuave 2.2s ease-in-out infinite;
+}
+
+.flecha-bajar svg {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 8px rgba(140, 208, 255, 0.9));
+}
+
+/* ==========================================================================
+   MARCOS BARROCOS DE CRISTAL Y ZAFIRO
+   ========================================================================== */
+.seccion-contador {
+  margin-top: -26px;
+  padding-top: 8px;
+  padding-bottom: 18px;
+  background-color: var(--azul-noche);
+}
+
+.marco-barroco {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 30px) clamp(14px, 3.8vw, 26px) clamp(24px, 4vw, 32px);
+  border-radius: clamp(22px, 4vw, 30px);
+  background: linear-gradient(
+    180deg,
+    rgba(9, 28, 82, 0.86) 0%,
+    rgba(6, 20, 62, 0.92) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(188, 224, 255, 0.65);
+  box-shadow:
+    0 0 32px rgba(96, 178, 255, 0.28),
+    inset 0 0 24px rgba(120, 192, 255, 0.14),
+    0 18px 42px rgba(2, 8, 26, 0.75);
+  text-align: center;
+}
+
+.marco-barroco::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: clamp(16px, 3.2vw, 23px);
+  border: 1px solid rgba(180, 222, 255, 0.28);
+  pointer-events: none;
+}
+
+/* Gemas de zafiro luminosas sobre el marco */
+.gema-marco {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  transform: rotate(45deg);
+  background: radial-gradient(circle at 35% 35%, #eef9ff, #3888ff 60%, #0a256b);
+  border: 1.5px solid #e6f5ff;
+  box-shadow: 0 0 14px rgba(122, 198, 255, 0.95);
+  pointer-events: none;
+}
+
+.gema-arriba {
+  top: -7px;
+  left: 50%;
+  margin-left: -6.5px;
+}
+
+.gema-abajo {
+  bottom: -7px;
+  left: 50%;
+  margin-left: -6.5px;
+}
+
+.gema-izq {
+  left: -7px;
+  top: 50%;
+  margin-top: -6.5px;
+}
+
+.gema-der {
+  right: -7px;
+  top: 50%;
+  margin-top: -6.5px;
+}
+
+.corona-borde {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #071949;
+  padding: 0 6px;
+  color: #e6f5ff;
+  filter: drop-shadow(0 0 10px rgba(140, 208, 255, 0.9));
+}
+
+.corona-borde svg {
+  width: 24px;
+  height: 24px;
+}
+
+.corona-grande {
+  width: 44px;
+  height: 34px;
+  top: -18px;
+}
+
+.corona-grande svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* Títulos cursivos con corona */
+.titulo-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2.4vw, 14px);
+  margin-bottom: clamp(16px, 3vw, 22px);
+}
+
+.linea-titulo {
+  flex: 1;
+  max-width: 90px;
+  min-width: 16px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(202, 232, 255, 0.78),
+    transparent
+  );
+}
+
+.titulo-cursivo {
+  font-family: var(--fuente-elegante);
+  font-style: italic;
+  font-size: clamp(1.38rem, 4.6vw, 2.08rem);
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(124, 196, 255, 0.7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+.titulo-centrado {
+  margin-bottom: 14px;
+}
+
+.mini-corona {
+  width: clamp(17px, 4vw, 22px);
+  height: clamp(17px, 4vw, 22px);
+  color: #dff2ff;
+  filter: drop-shadow(0 0 8px rgba(124, 196, 255, 0.85));
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   CUENTA REGRESIVA (4 CAJAS CRISTAL FLUIDAS DESDE 320px HASTA 4K)
+   ========================================================================== */
+.contador-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 12px);
+  max-width: 530px;
+  margin: 0 auto;
+}
+
+.contador-caja {
+  padding: clamp(11px, 2.8vw, 16px) clamp(4px, 1.4vw, 8px) clamp(10px, 2.4vw, 14px);
+  border-radius: clamp(12px, 2.4vw, 16px);
+  background: linear-gradient(
+    180deg,
+    rgba(26, 68, 158, 0.48) 0%,
+    rgba(8, 25, 72, 0.86) 100%
+  );
+  border: 1.5px solid rgba(188, 224, 255, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 0 18px rgba(110, 188, 255, 0.25);
+}
+
+.contador-numero {
+  display: block;
+  font-family: var(--fuente-elegante);
+  font-size: clamp(1.55rem, 6vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 16px rgba(145, 212, 255, 0.8);
+}
+
+.contador-etiqueta {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--fuente-elegante);
+  font-style: italic;
+  font-size: clamp(0.76rem, 2.6vw, 1rem);
+  color: var(--azul-hielo);
+}
+
+.contador-mensaje {
+  margin-top: 16px;
+  font-family: var(--fuente-elegante);
+  font-size: clamp(1rem, 3vw, 1.18rem);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   ESCENA 2: CARROZA + ZAPATILLA + UBICACIÓN GPS (100% VISIBLE EN TODO EQUIPO)
+   ========================================================================== */
+.escena-ubicacion {
+  background-image: url('../imagenes/escena-ubicacion.jpg');
+  background-size: 100% auto;
+  background-position: center center;
+  min-height: clamp(460px, 58vw, 540px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(42px, 6vw, 62px) 16px;
+}
+
+.escena-ubicacion::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #06163e 0%,
+    rgba(6, 22, 62, 0.12) 18%,
+    rgba(6, 22, 62, 0.12) 82%,
+    #06163e 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.escena-ubicacion .bloque-seccion {
+  width: 100%;
+  padding-inline: 0;
+}
+
+/* En tablet/laptop se mantiene compacto en el centro para no tapar carroza ni zapatilla */
+.marco-ubicacion {
+  position: relative;
+  width: 100%;
+  max-width: clamp(340px, 48%, 420px);
+  margin: 0 auto;
+  padding: 26px 20px 24px;
+  border-radius: 24px;
+  background: rgba(6, 20, 62, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(188, 224, 255, 0.54);
+  box-shadow:
+    0 0 28px rgba(102, 184, 255, 0.25),
+    0 16px 40px rgba(2, 8, 28, 0.74);
+  text-align: center;
+}
+
+.ubicaciones-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ubicacion-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ubicacion-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  text-align: left;
+  margin-bottom: 16px;
+  max-width: 100%;
+}
+
+.ubicacion-pin {
+  width: 32px;
+  height: 32px;
+  color: #e4f4ff;
+  filter: drop-shadow(0 0 10px rgba(124, 196, 255, 0.85));
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ubicacion-badge {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul-cristal);
+}
+
+.ubicacion-nombre {
+  font-family: var(--fuente-cuerpo);
+  font-size: clamp(1.04rem, 3vw, 1.18rem);
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.ubicacion-direccion {
+  font-size: clamp(0.8rem, 2.4vw, 0.86rem);
+  color: var(--texto-suave);
+  margin-top: 3px;
+}
+
+.ubicacion-hora {
+  font-size: 0.8rem;
+  color: var(--azul-hielo);
+  margin-top: 3px;
+}
+
+.gps-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 4px;
+}
+
+.gps-botones .btn-cristal {
+  flex: 1 1 155px;
+  padding: 10px 18px;
+  font-size: clamp(0.95rem, 2.6vw, 1.04rem);
+}
+
+.vestimenta-caja {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(180, 222, 255, 0.24);
+}
+
+.vestimenta-etiqueta {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--azul-cristal);
+  margin-bottom: 3px;
+}
+
+.vestimenta-valor {
+  font-size: clamp(0.8rem, 2.3vw, 0.86rem);
+  color: var(--texto-suave);
+}
+
+/* ==========================================================================
+   ESCENA 3: ESCALINATA, MARIPOSAS, ROSAS AZULES, ITINERARIO Y RSVP
+   ========================================================================== */
+.escena-escalera {
+  background-image: url('../imagenes/escena-escalera.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  padding: clamp(24px, 4vw, 40px) 0 clamp(24px, 4vw, 44px);
+}
+
+.escena-escalera::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #06163e 0%,
+    rgba(6, 22, 62, 0.24) 15%,
+    rgba(6, 22, 62, 0.2) 82%,
+    rgba(4, 13, 38, 0.42) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   ITINERARIO (MEDALLONES CIRCULARES + PÍLDORAS CRISTAL)
+   ========================================================================== */
+.marco-itinerario {
+  max-width: 620px;
+}
+
+.itinerario-lista {
+  list-style: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(11px, 2.2vw, 15px);
+  text-align: left;
+}
+
+.itinerario-lista::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(218, 240, 255, 0.88),
+    rgba(130, 198, 255, 0.65),
+    rgba(218, 240, 255, 0.88)
+  );
+  box-shadow: 0 0 10px rgba(130, 198, 255, 0.75);
+}
+
+.itinerario-fila {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.4vw, 15px);
+}
+
+.itinerario-medallon {
+  position: relative;
+  z-index: 2;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 30%, #1d4eb8, #081c52 78%);
+  border: 2px solid #dff1ff;
+  color: #ffffff;
+  box-shadow:
+    0 0 16px rgba(132, 204, 255, 0.68),
+    inset 0 0 8px rgba(186, 226, 255, 0.3);
+  flex-shrink: 0;
+}
+
+.itinerario-medallon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.itinerario-pildora {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(14, 42, 112, 0.72) 0%,
+    rgba(8, 26, 74, 0.58) 100%
+  );
+  border: 1px solid rgba(186, 224, 255, 0.46);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: border-color var(--transicion), transform var(--transicion);
+}
+
+.itinerario-fila:hover .itinerario-pildora {
+  border-color: rgba(224, 244, 255, 0.82);
+  transform: translateX(3px);
+}
+
+.itinerario-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.itinerario-titulo {
+  font-family: var(--fuente-cuerpo);
+  font-size: clamp(0.88rem, 2.6vw, 0.98rem);
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.itinerario-hora {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(0.68rem, 2vw, 0.74rem);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--azul-hielo);
+  background: rgba(124, 196, 255, 0.18);
+  padding: 2px 10px;
+  border-radius: var(--radio-pill);
+  border: 1px solid rgba(176, 220, 255, 0.35);
+  white-space: nowrap;
+}
+
+.itinerario-descripcion {
+  margin-top: 3px;
+  font-family: var(--fuente-elegante);
+  font-style: italic;
+  font-size: clamp(0.92rem, 2.6vw, 1rem);
+  color: var(--texto-suave);
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   CONFIRMAR ASISTENCIA (RSVP)
+   ========================================================================== */
+.seccion-rsvp {
+  padding-top: clamp(22px, 4vw, 32px);
+}
+
+.marco-rsvp {
+  max-width: 620px;
+  padding-top: 34px;
+}
+
+.rsvp-subtitulo {
+  font-family: var(--fuente-elegante);
+  font-style: italic;
+  font-size: clamp(0.96rem, 2.7vw, 1.08rem);
+  color: var(--texto-suave);
+  margin: -6px auto 20px;
+}
+
+.form-rsvp {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.campo-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label,
+.campo-fieldset legend {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--azul-hielo);
+}
+
+.requerido {
+  color: #9ed2ff;
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--texto-tenue);
+  font-size: 0.74rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radio-sm);
+  border: 1px solid rgba(180, 220, 255, 0.36);
+  background: rgba(5, 17, 50, 0.78);
+  color: #ffffff;
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.campo select option {
+  background-color: #081b4d;
+  color: #ffffff;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: rgba(188, 218, 248, 0.5);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: #dcf0ff;
+  box-shadow: 0 0 0 3px rgba(124, 196, 255, 0.26);
+}
+
+.campo-fieldset {
+  border: none;
+  padding: 0;
+}
+
+.campo-fieldset legend {
+  margin-bottom: 9px;
+}
+
+.opciones-asistencia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.opcion-tarjeta {
+  position: relative;
+  cursor: pointer;
+}
+
+.opcion-tarjeta input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opcion-contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 14px 10px;
+  border-radius: var(--radio-md);
+  background: rgba(5, 18, 54, 0.7);
+  border: 1.5px solid rgba(180, 220, 255, 0.28);
+  transition: all var(--transicion);
+}
+
+.opcion-contenido svg {
+  width: 23px;
+  height: 23px;
+  color: var(--azul-cristal);
+}
+
+.opcion-contenido strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.opcion-contenido small {
+  font-size: 0.72rem;
+  color: var(--texto-tenue);
+}
+
+.opcion-tarjeta input:checked + .opcion-contenido {
+  background: linear-gradient(
+    180deg,
+    rgba(50, 118, 232, 0.54) 0%,
+    rgba(16, 48, 126, 0.74) 100%
+  );
+  border-color: #e4f4ff;
+  box-shadow: 0 0 20px rgba(124, 196, 255, 0.42);
+}
+
+.opcion-tarjeta input:checked + .opcion-contenido svg {
+  color: #ffffff;
+}
+
+.bloque-acompanantes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radio-md);
+  background: rgba(18, 52, 130, 0.38);
+  border: 1px dashed rgba(186, 224, 255, 0.46);
+}
+
+.btn-confirmar {
+  width: calc(100% - 10px);
+  max-width: none;
+  margin: 6px auto 0;
+  min-height: 50px;
+  padding: 13px 20px;
+  font-size: clamp(1.04rem, 3vw, 1.18rem);
+}
+
+.rsvp-error {
+  padding: 10px 14px;
+  border-radius: var(--radio-sm);
+  background: rgba(214, 72, 96, 0.24);
+  border: 1px solid rgba(255, 148, 166, 0.55);
+  color: #ffe0e6;
+  font-size: 0.84rem;
+}
+
+.rsvp-exito {
+  padding: 13px 16px;
+  border-radius: var(--radio-sm);
+  background: rgba(48, 168, 134, 0.24);
+  border: 1px solid rgba(142, 236, 206, 0.55);
+  color: #e2fff6;
+  font-size: 0.86rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA SOBRE LAS ROSAS AZULES
+   ========================================================================== */
+.pie-invitacion {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 24px 16px clamp(72px, 14vw, 110px);
+}
+
+.pie-firma {
+  font-family: var(--fuente-caligrafia);
+  font-size: clamp(2.4rem, 8vw, 3.1rem);
+  line-height: 1.1;
+}
+
+.pie-subtitulo {
+  margin-top: 4px;
+  font-family: var(--fuente-elegante);
+  font-style: italic;
+  font-size: clamp(0.96rem, 2.8vw, 1.08rem);
+  color: var(--azul-hielo);
+  text-shadow: 0 2px 10px rgba(2, 8, 28, 0.9);
+}
+
+/* ==========================================================================
+   CONTROLES DE MÚSICA (RESPETANDO SAFE-AREAS Y SIN SUPERPONERSE)
+   ========================================================================== */
+.btn-musica {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 40;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1.5px solid #dcf0ff;
+  background: radial-gradient(circle at 30% 30%, #1b4bb0, #07194a 80%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(124, 196, 255, 0.55), 0 8px 24px rgba(2, 8, 28, 0.72);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.btn-musica:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 30px rgba(152, 214, 255, 0.8), 0 10px 28px rgba(2, 8, 28, 0.8);
+}
+
+.btn-musica .icono-play {
+  width: 20px;
+  height: 20px;
+  margin-left: 2px;
+}
+
+.btn-musica .ondas-musica {
+  display: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+
+.btn-musica .ondas-musica span {
+  width: 3px;
+  background: #eaf6ff;
+  border-radius: 2px;
+  animation: ondaAudio 1s ease-in-out infinite;
+}
+
+.btn-musica .ondas-musica span:nth-child(1) {
+  height: 8px;
+  animation-delay: 0s;
+}
+
+.btn-musica .ondas-musica span:nth-child(2) {
+  height: 16px;
+  animation-delay: 0.2s;
+}
+
+.btn-musica .ondas-musica span:nth-child(3) {
+  height: 11px;
+  animation-delay: 0.4s;
+}
+
+.btn-musica.reproduciendo .icono-play {
+  display: none;
+}
+
+.btn-musica.reproduciendo .ondas-musica {
+  display: inline-flex;
+}
+
+.banner-musica {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 39;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radio-pill);
+  border: 1.5px solid #dcf0ff;
+  background: rgba(8, 26, 76, 0.94);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(124, 196, 255, 0.5), 0 10px 26px rgba(0, 0, 0, 0.6);
+}
+
+.banner-musica svg {
+  width: 15px;
+  height: 15px;
+  color: var(--azul-hielo);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   ANIMACIONES
+   ========================================================================== */
+@keyframes ondaAudio {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes reboteSuave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES POR DISPOSITIVO (CELULAR, TABLET, LAPTOP, MONITOR)
+   ========================================================================== */
+
+/* Tablets (680px - 1024px) */
+@media (max-width: 1024px) and (min-width: 681px) {
+  .pergamino-cenicienta {
+    max-width: 86vw;
+  }
+
+  .marco-ubicacion {
+    max-width: 52%;
+  }
+}
+
+/* Celulares (<= 680px): preserva el 100% de Cenicienta, Castillo, Carroza y Zapatilla */
+@media (max-width: 680px) {
+  .pagina-invitacion {
+    background-image: none;
+  }
+
+  .pagina-invitacion::before {
+    display: none;
+  }
+
+  .pergamino-cenicienta {
+    max-width: 100%;
+    border-left: none;
+    border-right: none;
+    box-shadow: none;
+  }
+
+  /* Escena 1 móvil: muestra Cenicienta (izq) y Castillo (der) completos arriba
+     y deja caer el texto limpio hacia la neblina zafiro inferior */
+  .escena-hero {
+    background-size: 100% auto;
+    background-position: center top;
+    min-height: auto;
+    padding: clamp(18px, 6vw, 34px) 16px 46px;
+  }
+
+  .escena-hero::before {
+    background:
+      radial-gradient(
+        ellipse 62% 46% at 50% 24%,
+        rgba(5, 19, 58, 0.62) 0%,
+        rgba(5, 19, 58, 0.16) 72%,
+        transparent 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(4, 14, 42, 0.2) 0%,
+        transparent 14%,
+        rgba(6, 22, 62, 0.42) 44%,
+        #06163e 62%,
+        #06163e 100%
+      );
+  }
+
+  .hero-contenido {
+    max-width: 100%;
+  }
+
+  .hero-frase {
+    margin-top: clamp(22px, 12vw, 64px);
+    max-width: 360px;
+  }
+
+  .seccion-contador {
+    margin-top: -8px;
+  }
+
+  /* Escena 2 móvil: luce la Carroza (izq) y la Zapatilla (der) enteras arriba,
+     y coloca la tarjeta de Ubicación justo debajo sin tapar ninguna ilustración */
+  .escena-ubicacion {
+    background-size: 100% auto;
+    background-position: center top;
+    min-height: auto;
+    padding: clamp(148px, 45vw, 240px) 16px 26px;
+  }
+
+  .escena-ubicacion::before {
+    background: linear-gradient(
+      180deg,
+      #06163e 0%,
+      rgba(6, 22, 62, 0.08) 9%,
+      rgba(6, 22, 62, 0.08) 42%,
+      rgba(6, 22, 62, 0.82) 58%,
+      #06163e 72%,
+      #06163e 100%
+    );
+  }
+
+  .marco-ubicacion {
+    max-width: 100%;
+    padding: 24px 16px 22px;
+  }
+
+  /* Itinerario adaptado a celular */
+  .itinerario-pildora {
+    border-radius: 22px;
+    padding: 11px 14px;
+  }
+
+  /* Evita auto-zoom de iOS al tocar inputs */
+  .campo input,
+  .campo select,
+  .campo textarea {
+    font-size: 16px;
+  }
+}
+
+/* Celulares angostos (<= 500px) */
+@media (max-width: 500px) {
+  .bloque-seccion {
+    padding: 14px 16px;
+  }
+
+  .campo-doble,
+  .opciones-asistencia {
+    grid-template-columns: 1fr;
+  }
+
+  .itinerario-lista::before {
+    left: 20px;
+  }
+
+  .itinerario-medallon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .itinerario-medallon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Evita choque entre el aviso de música y el botón circular */
+  .banner-musica {
+    left: 14px;
+    right: 76px;
+    transform: none;
+    white-space: normal;
+    text-align: left;
+    padding: 9px 14px;
+    font-size: 0.74rem;
+  }
+}
+
+/* Celulares muy pequeños (320px - 375px) */
+@media (max-width: 375px) {
+  .barra-interior {
+    padding-inline: 12px;
+  }
+
+  .titulo-encabezado .linea-titulo {
+    display: none;
+  }
+
+  .ubicacion-cabecera {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .contador-grid {
+    gap: 5px;
+  }
+}

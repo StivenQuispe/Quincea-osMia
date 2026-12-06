@@ -1,0 +1,177 @@
+/* ==========================================================================
+   VARIABLES Y ESTILOS BASE — TEMÁTICA CENICIENTA CRISTAL & ZAFIRO
+   Paleta inspirada en cuento de hadas real: azul noche, hielo cristal y plata
+   ========================================================================== */
+
+:root {
+  /* --- Azules Reales de Cuento --- */
+  --azul-abismo: #040d28;
+  --azul-noche: #06163e;
+  --azul-profundo: #0a2159;
+  --azul-real: #123482;
+  --azul-cenicienta: #2563d6;
+  --azul-cristal: #7cc4ff;
+  --azul-hielo: #c9e8ff;
+  --azul-destello: #eef7ff;
+
+  /* --- Plata y Cristal Luminoso --- */
+  --plata-brillo: #ffffff;
+  --plata-suave: #dceeff;
+  --plata-borde: rgba(188, 224, 255, 0.58);
+  --plata-borde-sutil: rgba(162, 208, 255, 0.34);
+
+  /* --- Botón Cristal Cenicienta (como la referencia) --- */
+  --gradiente-cristal-boton: linear-gradient(
+    180deg,
+    #f2f9ff 0%,
+    #b6ddff 48%,
+    #88c2fb 100%
+  );
+  --gradiente-cristal-boton-hover: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #cce8ff 48%,
+    #9dd0ff 100%
+  );
+
+  /* --- Acento Dorado Suave (para portada invitacion1.png) --- */
+  --oro-claro: #fff3c7;
+  --oro-champagne: #f2d98d;
+  --oro-real: #d4a64a;
+  --gradiente-oro-boton: linear-gradient(
+    135deg,
+    #f5dc90 0%,
+    #d4a23f 50%,
+    #b88324 100%
+  );
+
+  /* --- Superficies Translúcidas de Cristal --- */
+  --cristal-fondo: rgba(7, 23, 66, 0.72);
+  --cristal-fondo-suave: rgba(7, 24, 68, 0.56);
+  --cristal-caja: rgba(9, 28, 78, 0.68);
+
+  /* --- Textos --- */
+  --texto-principal: #f7fbff;
+  --texto-suave: #d4e8ff;
+  --texto-tenue: #9ec0e8;
+  --texto-boton-cristal: #0a1f52;
+
+  /* --- Tipografías Reales --- */
+  --fuente-caligrafia: 'Great Vibes', cursive;
+  --fuente-elegante: 'Cormorant Garamond', Georgia, serif;
+  --fuente-titulos: 'Cinzel', Georgia, serif;
+  --fuente-cuerpo: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* --- Radios y Sombras --- */
+  --radio-sm: 12px;
+  --radio-md: 18px;
+  --radio-lg: 26px;
+  --radio-pill: 999px;
+
+  --brillo-cristal: 0 0 22px rgba(124, 196, 255, 0.42),
+    0 14px 36px rgba(2, 8, 28, 0.68);
+  --brillo-boton-cristal: 0 0 22px rgba(148, 210, 255, 0.65),
+    0 6px 20px rgba(4, 14, 42, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+
+  /* --- Transiciones --- */
+  --transicion: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   RESET LIMPIO
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  color: var(--texto-principal);
+  background-color: var(--azul-abismo);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(44, 108, 224, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(110, 178, 255, 0.16) 0%, transparent 42%),
+    linear-gradient(180deg, #030a1f 0%, #06163e 50%, #030a1f 100%);
+  background-attachment: fixed;
+  min-height: 100svh;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  body {
+    /* Evita saltos y problemas de rendimiento en iOS/Android con background-attachment: fixed */
+    background-attachment: scroll;
+  }
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   LIENZO DE POLVO DE HADAS / ESTRELLAS
+   ========================================================================== */
+.stardust-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ==========================================================================
+   UTILIDADES COMPARTIDAS
+   ========================================================================== */
+.texto-cristal {
+  background: linear-gradient(180deg, #ffffff 0%, #dff0ff 60%, #a8d6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(124, 196, 255, 0.65));
+}
+
+.oculto {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,557 @@
+/* ==========================================================================
+   ESTILOS DE LA TARJETA DE PORTADA (index.html) — 100% RESPONSIVE
+   Se adapta sin recortes a celulares (320px+), tablets, laptops y monitores
+   manteniendo intacto el estilo mágico Cenicienta.
+   ========================================================================== */
+
+.pagina-portada {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding:
+    max(18px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(22px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  position: relative;
+  background-color: #030b24;
+  background-image: url('../imagenes/fondo-portada.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Viñeta sutil para que la tarjeta y textos destaquen en cualquier tamaño */
+.pagina-portada::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 46% 74% at 50% 50%,
+      rgba(4, 14, 46, 0.44) 0%,
+      rgba(4, 14, 46, 0.14) 60%,
+      rgba(3, 9, 28, 0.36) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(3, 10, 32, 0.5) 0%,
+      transparent 16%,
+      transparent 82%,
+      rgba(3, 10, 32, 0.64) 100%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.portada-contenedor {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: entradaSuave 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   ENCABEZADO ORNAMENTAL SUPERIOR
+   ========================================================================== */
+.portada-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 12px);
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: clamp(10px, 2vh, 18px);
+  padding: 0 4px;
+}
+
+.linea-oro {
+  flex: 1 1 18px;
+  min-width: 12px;
+  height: 1.5px;
+  max-width: 76px;
+}
+
+.linea-izq {
+  background: linear-gradient(90deg, transparent, rgba(246, 222, 148, 0.9));
+}
+
+.linea-der {
+  background: linear-gradient(90deg, rgba(246, 222, 148, 0.9), transparent);
+}
+
+.linea-corta {
+  max-width: 48px;
+}
+
+.rombo-oro {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: #fff3c7;
+  box-shadow: 0 0 8px rgba(246, 222, 148, 0.95);
+  flex-shrink: 0;
+}
+
+.portada-eyebrow {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(0.64rem, 2.4vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: clamp(0.08em, 0.65vw, 0.22em);
+  text-transform: uppercase;
+  color: #f9f3df;
+  text-shadow:
+    0 0 16px rgba(245, 220, 146, 0.55),
+    0 2px 10px rgba(2, 6, 22, 0.95);
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   TARJETA PRINCIPAL CON MARCO DORADO REAL (SIN RECORTAR LA IMAGEN)
+   ========================================================================== */
+.tarjeta-escena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tarjeta-marco {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  width: fit-content;
+  max-width: min(360px, 84vw);
+  padding: clamp(5px, 1.2vw, 8px);
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    #fff4c8 0%,
+    #d4a241 25%,
+    #ffefba 50%,
+    #b68022 75%,
+    #f6dc92 100%
+  );
+  box-shadow:
+    0 26px 65px rgba(2, 6, 22, 0.88),
+    0 0 38px rgba(245, 214, 128, 0.38),
+    0 0 65px rgba(72, 148, 255, 0.34);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+  animation: flotarSuave 5.8s ease-in-out infinite;
+}
+
+.tarjeta-escena:hover .tarjeta-marco,
+.tarjeta-escena:focus-visible .tarjeta-marco {
+  transform: translateY(-6px) scale(1.018);
+  box-shadow:
+    0 32px 75px rgba(2, 6, 22, 0.92),
+    0 0 54px rgba(248, 222, 142, 0.58),
+    0 0 75px rgba(102, 178, 255, 0.48);
+}
+
+.tarjeta-escena:active .tarjeta-marco {
+  transform: scale(0.985);
+}
+
+.tarjeta-imagen-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--azul-profundo);
+  border: 1.5px solid rgba(255, 245, 206, 0.72);
+}
+
+/* Mantiene el 100% de invitacion1.png visible en cualquier relación de aspecto */
+.tarjeta-imagen {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(63svh, 590px);
+  object-fit: contain;
+  display: block;
+}
+
+/* Destello diagonal suave que recorre la tarjeta */
+.tarjeta-brillo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 248, 220, 0.24) 48%,
+    rgba(184, 220, 255, 0.16) 52%,
+    transparent 78%
+  );
+  transform: translateX(-130%);
+  animation: destelloTarjeta 5.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Gema zafiro dorada centrada en el borde superior */
+.gema-corona-top {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  transform: rotate(45deg);
+  background: radial-gradient(circle at 35% 35%, #d6f0ff, #2f7df6 58%, #0a2468);
+  border: 2px solid #fff0be;
+  box-shadow:
+    0 0 14px rgba(114, 192, 255, 0.95),
+    0 0 10px rgba(246, 222, 148, 0.8);
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Esquinas doradas finas */
+.esquina {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: #fff4cc;
+  border-style: solid;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.esquina-tl {
+  top: -3px;
+  left: -3px;
+  border-width: 2.5px 0 0 2.5px;
+  border-top-left-radius: 12px;
+}
+
+.esquina-tr {
+  top: -3px;
+  right: -3px;
+  border-width: 2.5px 2.5px 0 0;
+  border-top-right-radius: 12px;
+}
+
+.esquina-bl {
+  bottom: -3px;
+  left: -3px;
+  border-width: 0 0 2.5px 2.5px;
+  border-bottom-left-radius: 12px;
+}
+
+.esquina-br {
+  bottom: -3px;
+  right: -3px;
+  border-width: 0 2.5px 2.5px 0;
+  border-bottom-right-radius: 12px;
+}
+
+/* Destellos de estrellas sobre el marco dorado */
+.destello-esquina {
+  position: absolute;
+  font-size: 0.9rem;
+  color: #fff7d6;
+  text-shadow: 0 0 12px #ffdf80, 0 0 22px #fff2be;
+  z-index: 6;
+  pointer-events: none;
+  animation: titilarEstrella 3.4s ease-in-out infinite;
+}
+
+.destello-tl {
+  top: -10px;
+  left: 10px;
+  animation-delay: 0s;
+}
+
+.destello-tr {
+  top: 12px;
+  right: -10px;
+  animation-delay: 0.8s;
+}
+
+.destello-bl {
+  bottom: 14px;
+  left: -10px;
+  animation-delay: 1.6s;
+}
+
+.destello-br {
+  bottom: -10px;
+  right: 12px;
+  animation-delay: 2.4s;
+}
+
+/* ==========================================================================
+   BOTÓN AZUL REAL CON DOBLE BORDE DORADO
+   ========================================================================== */
+.boton-abrir {
+  position: relative;
+  margin-top: clamp(16px, 2.8vh, 26px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 2vw, 11px);
+  max-width: calc(100vw - 44px);
+  padding: clamp(11px, 2vw, 14px) clamp(18px, 4.5vw, 32px);
+  border-radius: var(--radio-pill);
+  border: 2px solid #f0cf7b;
+  background: linear-gradient(
+    180deg,
+    #133482 0%,
+    #081b4d 52%,
+    #0c2463 100%
+  );
+  color: #fff8e6;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(0.7rem, 2.3vw, 0.92rem);
+  font-weight: 600;
+  letter-spacing: clamp(0.05em, 0.3vw, 0.11em);
+  text-transform: uppercase;
+  box-shadow:
+    0 12px 32px rgba(2, 6, 22, 0.82),
+    0 0 26px rgba(242, 206, 114, 0.36),
+    inset 0 1px 0 rgba(255, 245, 204, 0.45),
+    inset 0 0 18px rgba(45, 110, 232, 0.32);
+  transition: transform var(--transicion), box-shadow var(--transicion),
+    background var(--transicion);
+}
+
+.boton-abrir::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: var(--radio-pill);
+  border: 1.5px solid rgba(245, 217, 138, 0.72);
+  box-shadow: 0 0 16px rgba(245, 214, 128, 0.28);
+  pointer-events: none;
+}
+
+.boton-joya {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #fff6d4, #d4a038);
+  box-shadow: 0 0 10px rgba(255, 232, 160, 0.9);
+  pointer-events: none;
+}
+
+.boton-joya-izq {
+  left: -10px;
+}
+
+.boton-joya-der {
+  right: -10px;
+}
+
+.tarjeta-escena:hover .boton-abrir {
+  transform: translateY(-2px);
+  background: linear-gradient(
+    180deg,
+    #1b46a8 0%,
+    #0b2466 52%,
+    #123282 100%
+  );
+  box-shadow:
+    0 16px 38px rgba(2, 6, 22, 0.88),
+    0 0 38px rgba(246, 218, 138, 0.56),
+    inset 0 1px 0 rgba(255, 248, 214, 0.65);
+}
+
+.icono-corona {
+  width: clamp(17px, 4vw, 21px);
+  height: clamp(17px, 4vw, 21px);
+  color: #f6dc8d;
+  filter: drop-shadow(0 0 8px rgba(246, 218, 138, 0.8));
+  flex-shrink: 0;
+}
+
+.boton-texto {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+  line-height: 1.25;
+}
+
+/* ==========================================================================
+   PIE DE PORTADA CON NOTA MUSICAL
+   ========================================================================== */
+.portada-pie {
+  margin-top: clamp(10px, 1.8vh, 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.portada-nota {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--fuente-elegante);
+  font-size: clamp(0.9rem, 2.6vw, 1.04rem);
+  font-weight: 500;
+  color: #e6eefc;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 10px rgba(2, 6, 22, 0.95);
+  white-space: nowrap;
+}
+
+.icono-nota {
+  width: 15px;
+  height: 15px;
+  color: #f6dc8d;
+  filter: drop-shadow(0 0 6px rgba(246, 218, 138, 0.7));
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   TRANSICIÓN DE SALIDA HACIA invitacion.html
+   ========================================================================== */
+.transicion-magica {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #14368a 0%, #030a1f 75%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  transition: opacity 0.55s ease;
+}
+
+body.abriendo .tarjeta-marco {
+  transform: scale(1.05);
+  box-shadow: 0 0 85px rgba(246, 222, 148, 0.72);
+}
+
+body.abriendo .transicion-magica {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ==========================================================================
+   ANIMACIONES
+   ========================================================================== */
+@keyframes entradaSuave {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flotarSuave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes destelloTarjeta {
+  0%,
+  55% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(135%);
+  }
+}
+
+@keyframes titilarEstrella {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* ==========================================================================
+   ADAPTACIONES ESPECÍFICAS POR DISPOSITIVO
+   ========================================================================== */
+
+/* Tablets y laptops medianas */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .tarjeta-marco {
+    max-width: min(370px, 52vw);
+  }
+
+  .tarjeta-imagen {
+    max-height: min(65svh, 620px);
+  }
+}
+
+/* Monitores grandes / Full HD y 2K */
+@media (min-width: 1440px) {
+  .tarjeta-marco {
+    max-width: 390px;
+  }
+
+  .tarjeta-imagen {
+    max-height: min(66svh, 660px);
+  }
+}
+
+/* Celulares estándar y pequeños */
+@media (max-width: 640px) {
+  .pagina-portada {
+    background-attachment: scroll;
+    background-position: center center;
+  }
+
+  .tarjeta-imagen {
+    max-height: min(61svh, 520px);
+  }
+}
+
+/* Celulares muy angostos (320px - 375px, ej. iPhone SE / Galaxy mini) */
+@media (max-width: 380px) {
+  .portada-encabezado .linea-oro {
+    display: none;
+  }
+
+  .tarjeta-marco {
+    max-width: 86vw;
+  }
+
+  .tarjeta-imagen {
+    max-height: 57svh;
+  }
+
+  .boton-abrir {
+    padding: 11px 16px;
+  }
+}
+
+/* Celulares en modo horizontal (poca altura) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .pagina-portada {
+    align-items: flex-start;
+    padding-top: 14px;
+    padding-bottom: 18px;
+  }
+
+  .tarjeta-imagen {
+    max-height: 68svh;
+    min-height: 220px;
+  }
+}
