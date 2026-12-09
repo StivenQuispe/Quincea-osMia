@@ -32,86 +32,6 @@
 }
 
 /* ==========================================================================
-   BARRA SUPERIOR TRANSLÚCIDA
-   ========================================================================== */
-.barra-superior {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: rgba(4, 13, 40, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(162, 208, 255, 0.22);
-  padding-top: env(safe-area-inset-top);
-}
-
-.barra-interior {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.enlace-volver {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 36px;
-  padding: 4px 2px;
-  font-family: var(--fuente-titulos);
-  font-size: clamp(0.68rem, 2vw, 0.78rem);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--azul-hielo);
-  flex-shrink: 0;
-  transition: color var(--transicion), transform var(--transicion);
-}
-
-.enlace-volver:hover {
-  color: #ffffff;
-  transform: translateX(-2px);
-}
-
-.enlace-volver svg {
-  width: 16px;
-  height: 16px;
-}
-
-.nav-rapida {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 2.5vw, 18px);
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.nav-rapida::-webkit-scrollbar {
-  display: none;
-}
-
-.nav-rapida a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  font-size: clamp(0.66rem, 1.9vw, 0.75rem);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--texto-suave);
-  white-space: nowrap;
-  transition: color var(--transicion), text-shadow var(--transicion);
-}
-
-.nav-rapida a:hover {
-  color: #ffffff;
-  text-shadow: 0 0 12px rgba(140, 208, 255, 0.85);
-}
-
-/* ==========================================================================
    LIENZO CENTRAL DE CUENTO (ADAPTABLE A MÓVIL, TABLET, LAPTOP Y MONITOR)
    ========================================================================== */
 .pergamino-cenicienta {
@@ -139,7 +59,7 @@
   position: relative;
   z-index: 3;
   padding: clamp(16px, 3vw, 24px) clamp(16px, 3.6vw, 28px);
-  scroll-margin-top: 66px;
+  scroll-margin-top: 18px;
 }
 
 /* Animación suave al hacer scroll */
@@ -1893,10 +1813,6 @@
 
 /* Celulares muy pequeños (320px - 375px) */
 @media (max-width: 375px) {
-  .barra-interior {
-    padding-inline: 12px;
-  }
-
   .titulo-encabezado .linea-titulo {
     display: none;
   }
